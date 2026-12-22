@@ -1,0 +1,280 @@
+$header-text-color: green;
+$light: white;
+$dark: black;
+$button-bg: lightskyblue;
+$large-gap: 15px;
+$big-gap: 10px;
+$small-gap: 5px;
+$breacpoint: 800px;
+
+@function font-clamp($factor) {
+    @return clamp(8px * $factor, 1.2vw * $factor, 16px * $factor);
+}
+
+@mixin container($width: 90%, $radius: none, $border: none, $padding: none) {
+    width: $width;
+    margin: auto;
+    box-sizing: border-box;
+
+    @if $radius != none { 
+        border-radius: $radius; 
+    }
+    @if $border != none { 
+        border: $border; 
+    }
+    @if $padding != none { 
+        padding: $padding; 
+    }
+}
+
+@mixin cover-img($width: 100%, $height: 100%, $radius: none) {
+    width: $width;
+    height: $height;
+    object-fit: cover;
+
+    @if $radius != none { 
+        border-radius: $radius; 
+    }
+}
+
+@mixin hover-border($width, $color: $dark) {
+    &:hover {
+        border: $width solid $color;
+    }
+}
+
+%btn {
+    display: inline-block;
+    padding: 5px 15px;
+    text-decoration: none;
+    color: $light;
+    text-align: center;
+    font-size: font-clamp(1.1);
+}
+
+%flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: $big-gap;
+}
+
+body {
+    @extend %flex-col;
+}
+
+.header {
+    display: flex;
+    background-color: $dark;
+    justify-content: space-between;
+    row-gap: $big-gap;
+
+    &__title {
+        color: $header-text-color;
+        margin: 0;
+        text-align: center;
+        padding-left: 20px;
+        font-size: font-clamp(1.8);
+    }
+}
+
+.nav {
+    display: flex;
+
+    &__item {
+        @extend %btn;
+        border-right: 2px solid $light;
+
+        &:hover,
+        &--active {
+            background-color: $header-text-color;
+        }
+
+        &:last-child {
+            border: none;
+        }
+    }
+}
+
+.gallery {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $small-gap;
+
+    &__link {
+        display: block;
+
+        &--big { 
+            grid-row: span 2; 
+        }
+        @include hover-border(4px);
+    }
+
+    &__img { 
+        @include cover-img; 
+    }
+}
+
+.block-mini-cards {
+    @include container;
+    display: flex;
+
+    &__item { 
+        flex: 1 0 0; 
+    }
+}
+
+.mini-card {
+    text-align: center;
+
+    &__img { 
+        @include cover-img(40%, auto, 100%); 
+    }
+    &__header { 
+        font-size: font-clamp(1.3); 
+    }
+    &__text { 
+        font-size: font-clamp(1.2); 
+    }
+}
+
+.block-big-cards {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $large-gap;
+}
+
+.big-card {
+    display: flex;
+    gap: $big-gap;
+
+    &__image-block { 
+        flex: 1 0 0; 
+    }
+    &__img { 
+        @include cover-img; 
+    }
+
+    &__text {
+        flex: 2 0 0;
+        display: flex;
+        flex-direction: column;
+        font-size: font-clamp(1.2);
+    }
+
+    &__header { 
+        font-size: font-clamp(1.3); 
+        margin: 0;
+    }
+
+    &__button {
+        @extend %btn;
+        align-self: flex-start;
+        background-color: $button-bg;
+        border-radius: 20px;
+        @include hover-border(2px);
+    }
+}
+
+.footer {
+    @include container(90%, 20px, 2px solid $dark, 15px);
+    text-align: center;
+
+    &__item {
+        font-weight: bold;
+        font-size: font-clamp(1.2);
+    }
+}
+
+.city-info {
+    @include container;
+    &__img { 
+        @include cover-img; 
+    }
+}
+
+@media (width < $breacpoint) {
+    $one-column: 1fr;
+    .header, .nav {
+        flex-direction: column;
+    
+        .nav__item {
+            border-right: none;
+        }
+
+        .header__title { 
+            padding: 0; 
+        }
+    }
+
+    .gallery {
+        grid-template-columns: $one-column;
+
+        &__link--big { 
+            grid-row: span 1; 
+        }
+    }
+
+    .block-mini-cards { 
+        flex-direction: column; 
+    }
+
+    .block-big-cards {
+        grid-template-columns: $one-column;
+
+        &__item { 
+            flex-direction: column; 
+        }
+    }
+}
+
+.forms {
+    display: flex;
+    flex-direction: column;
+    gap:$big-gap;
+    @include container;
+    font-size: font-clamp(1.2);
+    
+}
+
+.statistics__group, .filters__group, .sorts__group {
+    @extend %flex-col;
+}
+
+.filters__field, .filters__sub-field, .sorts__sort-row, .sorts__choice {
+    display: flex;
+    gap:$big-gap;
+}
+
+.table {
+    @include container(90%, none, 2px solid $dark, none);
+    
+    &__thead {
+        background-color: $dark;
+        color: $light;
+        font-size: font-clamp(1.1);
+
+    }
+
+    &__tbody {
+        font-size: font-clamp(1.2); 
+    }
+
+    &__tr {
+        border: 2px solid $dark;
+    }
+
+    &__th, &__td {
+        text-align: center;
+    }
+
+}
+
+@media (width < $breacpoint) {
+    
+    .filters__field, .sorts__sort-row{
+        flex-direction: column;
+    }
+
+}

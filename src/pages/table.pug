@@ -1,0 +1,75 @@
+extends template 
+
+block prepend header
+    - title= 'Список знаменитых городов россии'
+block nav   
+    .nav.header__nav
+        +createMenu(dictMenu, 'Список знаменитых городов россии')
+
+block content
+    .forms
+        form.forms__statistics.statistics
+            details.statistics__details
+                summary.statistics__summary График
+                .statistics__details-content
+                    fieldset.statistics__group
+                        legend Значение по оси OX
+                        each item in ststisticDataOX
+                            label.statistics__choice
+                                input(type="radio" id= "graphic-ox-" + item.key name="graphicOX" value=item.key) 
+                                | #{item.value}
+                    fieldset.statistics__group
+                        legend Значение по оси OY
+                        each item in ststisticDataOY
+                            label.statistics__choice
+                                input(type="checkbox" id= "graphic-oy-"+ item.key name="graphicOY" value=item.key)
+                                | #{item.value}
+                    button.statistics__button(type="button") Построить
+
+        form.forms__filters.filters
+            details.filters__details
+                summary.filters__summary Фильтрация
+                .filters__details-content
+                    fieldset.filters__group
+                        legend Фильтры 
+                        each item in textFieldFilters
+                            label.filters__field
+                                | #{item.label}:
+                                input(type="text" name=item.key)
+                        each item in numberFieldFilters
+                            label.filters__field
+                                | #{item.label}:
+                                label.filters__sub-field
+                                    | от
+                                    input(type="number" name=item.key)
+                                    | #{item.units}
+                                label.filters__sub-field
+                                    | до
+                                    input(type="number" name="squere")
+                                    | #{item.units}
+                            
+                    button.filters__button(type="button") Найти    
+
+        form.forms__sorts.sorts 
+            details.sorts__details
+                summary.sorts__summary Сортировка 
+                .sorts__details-content
+                    fieldset.sorts__group
+                        legend Уровни сортировки 
+                        each level in [1, 2, 3]
+                            .sorts__sort-row
+                                label.sorts__choice='Уровень ' + level + ':'
+                                    select(id='sort-level-' + level name='sortLevel' + level)
+                                        option(value="0") Нет
+                                        each column, index in tableColumns
+                                            option(value=index + 1)= column.label
+                                label.sorts__choice(for='sort-desc-' + level)
+                                    input(type="checkbox" id='sort-desc-' + level name='sortDescending' + level)
+                                    | По убыванию? 
+                    button.filters__button(type="button") Сортировать 
+
+    table.table
+        +createTable(tableRows, tableColumns)
+
+
+   

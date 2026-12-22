@@ -1,0 +1,17 @@
+extends template 
+
+block prepend header
+    - title= structures[0].menuItem 
+block nav   
+    .nav.header__nav
+        +createCityMenu(dictMenu, structures[0].menuItem)
+
+block content
+    .city-info
+        .city-info__image-block
+            img.city-info__img(src= require("../images/" + structures[0].pict))
+        .city-info__text
+            each text in structures[0].paragraphs
+                p= text
+
+        

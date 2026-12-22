@@ -1,0 +1,15 @@
+extends template 
+
+block nav   
+    .nav.header__nav
+        +createMenu(dictMenu, 'Главная')
+
+block content
+    .gallery
+        +createGallery(listGalery)
+
+    .block-mini-cards 
+        +createMiniCards(dictMiniCards)
+        
+    .block-big-cards
+        +createBigCards(dictBigCards) 

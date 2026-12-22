@@ -1,0 +1,55 @@
+mixin createMenu(menu, active)
+    each value, key in menu
+        if active == key
+            a.nav__item.nav__item--active(href= value)= key
+        else
+            a.nav__item(href= value)= key
+
+mixin createCityMenu(menu, active)
+    each value, key in menu
+        if key == "Главная" 
+            a.nav__item(href= value)= key
+            a.nav__item.nav__item--active(href="#")= active
+        else 
+            a.nav__item(href= value)= key
+
+mixin createGallery(list)
+  - for (let i = 0; i < list.length; i++)
+    if (i == 0)
+        a.gallery__link.gallery__link--big(href="city.html")
+            img.gallery__img(src= require("../images/" + list[i]), alt= list[i])
+    else if (i == 3)
+        a.gallery__link.gallery__link--big(href="#")
+            img.gallery__img(src= require("../images/" + list[i]), alt= list[i])
+    else
+        a.gallery__link(href="#")
+            img.gallery__img(src= require("../images/" + list[i]), alt= list[i])
+
+mixin createMiniCards(dict)
+    each item in dict
+        .block-mini-cards__item.mini-card
+            img.mini-card__img(src= require("../images/" + item.image), alt=item.image)
+            h4.mini-card__header= item.header
+            p.mini-card__text= item.text
+
+
+mixin createBigCards(dict) 
+    each item in dict
+        .block-big-cards__item.big-card
+            .big-card__image-block
+                img.big-card__img(src= require("../images/" + item.image), alt=item.image)
+            big-card.big-card__text
+                h4.big-card__header= item.header
+                p.big-card__text= item.text
+                a.big-card__button(href="#") Подробнее »
+
+mixin createTable(rows, columns)
+    thead.table__thead
+        tr.table__tr
+            each column in columns
+                th.table__th= column.label
+    tbody.table__tbody
+        each row in rows
+            tr.table__tr
+                each column in columns
+                    td.table__th= row[column.key]
